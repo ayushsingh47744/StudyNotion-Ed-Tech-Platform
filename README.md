@@ -1,877 +1,294 @@
-# 📚 StudyNotion — AI-Powered Ed-Tech Platform
+<div align="center">
 
-<p align="center">
-  <strong>A full-stack Learning Management System built with the MERN stack, featuring secure authentication, course management, online payments, learning progress tracking, quizzes, and AI-powered learning assistance.</strong>
-</p>
+# 📚 StudyNotion — AI-Powered EdTech Platform
 
-<p align="center">
-  <a href="https://studynotion-ed-tech-platform-five.vercel.app/">
-    <img src="https://img.shields.io/badge/Live%20Demo-Visit%20App-success?style=for-the-badge" alt="Live Demo"/>
-  </a>
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
-  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/Express.js-API-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express"/>
-  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
-</p>
+**A full-stack Learning Management System (LMS) with Gemini-powered learning tools.**
 
----
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Platform-2563EB?style=for-the-badge&logo=vercel)](https://studynotion-ed-tech-platform-five.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ayushsingh47744/StudyNotion-Ed-Tech-Platform)
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux-764ABC?logo=redux&logoColor=white)
+
+</div>
 
 ## 🔗 Live Demo
 
-**Deployment Link:** [https://studynotion-ed-tech-platform-five.vercel.app/](https://studynotion-ed-tech-platform-five.vercel.app/)
-
----
+[Explore StudyNotion](https://studynotion-ed-tech-platform-five.vercel.app/) · [Explore AI Tools](https://studynotion-ed-tech-platform-five.vercel.app/ai-tools)
 
 ## 📖 Overview
 
-**StudyNotion** is a full-stack Ed-Tech / Learning Management System designed to connect instructors and learners through a structured online learning experience.
+StudyNotion connects instructors and students through a digital learning platform. Instructors create and publish courses, while students discover courses, purchase access, watch lectures, track their progress, take quizzes, and receive personalized learning recommendations.
 
-The platform allows users to:
+Beyond a traditional LMS, StudyNotion integrates the Google Gemini API to provide on-demand tutoring, quiz generation, and structured learning roadmaps. Dedicated public AI tools can be accessed without signing in, while course-specific quizzes and activity-based recommendations are available to authenticated students.
 
-* Create and manage educational courses
-* Browse and enroll in courses
-* Make secure course purchases
-* Watch course lectures
-* Track learning progress
-* Rate and review courses
-* Take quizzes
-* Generate quizzes using AI
-* Ask an AI tutor to explain concepts
-* Generate personalized learning paths
-* Receive learning recommendations based on course progress and quiz performance
+## 🤖 AI-Powered Features
 
-The project follows a modular client-server architecture with **React + Redux on the frontend**, **Node.js + Express on the backend**, and **MongoDB/Mongoose for persistent data storage**.
+| Feature | How it works | Access |
+| --- | --- | --- |
+| **AI Tutor** | Explains concepts at Beginner, Intermediate, or Advanced learning levels, with examples where helpful. | Public |
+| **Quiz Generator from Notes** | Converts pasted notes, articles, or topic summaries into multiple-choice questions with four options, answers, and explanations. | Public |
+| **AI Learning Path Generator** | Takes a learning goal and existing skills to create an ordered roadmap, with descriptions and estimated study time. | Public |
+| **Lecture-Based AI Quiz** | Generates MCQs from a lecture's title and description, saves the quiz in MongoDB, and reuses it unless regeneration is requested. | Student |
+| **Quiz Assessment** | Scores submitted answers on the server, stores attempts, and returns correct answers and explanations for review. | Student |
+| **Personalized Recommendations** | Uses completed lectures, course progress, and up to 25 recent quiz attempts to produce prioritized study recommendations. | Student |
 
----
+### AI workflow
 
-# ✨ Key Features
-
-## 🔐 Authentication & Authorization
-
-* User registration and login
-* OTP-based email verification during signup
-* Password hashing using `bcrypt`
-* JWT-based authentication
-* HTTP-only authentication cookie
-* Role/account-type based access control
-* Change password functionality
-* Forgot password workflow
-* Password reset using time-limited reset tokens
-
-Authentication is handled through dedicated controllers, routes, middleware, and MongoDB models. JWTs contain the user's identity and account type and expire after a configured period.
-
----
-
-## 👨‍🏫 Course Management
-
-### For Instructors
-
-* Create courses
-* Upload course thumbnails
-* Add course descriptions
-* Define learning objectives
-* Add tags and categories
-* Add course instructions
-* Save courses as drafts
-* Edit existing courses
-* Manage course sections
-* Manage subsections/lectures
-* View instructor-specific courses
-
-Course creation integrates **Cloudinary** for media uploads and maintains relationships between instructors, courses, categories, sections, and subsections.
-
-### For Students
-
-* Browse available courses
-* View course details
-* View complete course content
-* Enroll in courses
-* Access enrolled courses
-* Watch lectures
-* Track completed lectures
-* View course progress
-* Rate and review courses
-
----
-
-# 💳 Online Payments
-
-StudyNotion integrates **Razorpay** to support paid course enrollment.
-
-### Payment Flow
-
-```text
-Student selects courses
-        ↓
-Backend validates courses
-        ↓
-Razorpay Order Created
-        ↓
-Student completes payment
-        ↓
-Razorpay returns payment details
-        ↓
-Backend verifies payment signature
-        ↓
-Student is enrolled
-        ↓
-Course progress record is created
-        ↓
-Enrollment email is sent
+```mermaid
+flowchart TD
+    A[Student or visitor] --> B[React AI Tools / Course UI]
+    B --> C[Express Quiz API]
+    C --> D[Quiz Controller]
+    D --> E[Gemini Client]
+    E --> F[Google Gemini API]
+    F --> E
+    E --> D
+    D <--> G[(MongoDB)]
+    D --> B
 ```
 
-The backend verifies the Razorpay signature using HMAC-SHA256 before enrolling the student, then creates course-progress records and sends an enrollment email.
+- A shared backend Gemini client (`backend/utils/geminiClient.js`) handles AI requests.
+- The quiz controller builds prompts from user input, lecture metadata, or summarized learning activity.
+- The tutor returns plain-text explanations; quiz generation, roadmaps, and recommendations request structured JSON.
+- Lecture quizzes and submitted quiz attempts are persisted in MongoDB. The public notes-to-quiz tool is stateless and does not write quizzes to the database.
+- Gemini is called server-side; the API key belongs in backend environment variables, not frontend code.
+- If a student has no recorded learning activity, the recommendations endpoint returns an empty list with a message rather than calling Gemini.
 
----
+## ✨ Core LMS Features
 
-# 🤖 AI-Powered Learning
+### Authentication & Authorization
 
-One of the major features of this project is its **Gemini-powered learning layer**.
+- OTP-based registration and email verification, login, password reset, and change-password workflows.
+- JWT authentication, HTTP-only authentication cookies, bcrypt password hashing, and role-based middleware.
+- Separate student and instructor experiences.
 
-The backend centralizes Gemini API communication through a dedicated client utility, allowing different learning features to use the same AI integration.
+### Student Experience
 
-## 🧠 AI Quiz Generator
+- Browse course catalogs, view course details, and enroll in courses.
+- Purchase courses through Razorpay and access enrolled course content.
+- Watch lectures, mark them complete, track learning progress, and submit ratings and reviews.
+- Generate lecture quizzes, receive feedback, and get personalized recommendations.
 
-Automatically generates multiple-choice quizzes from lecture information.
+### Instructor Experience
 
-```text
-Course Lecture
-      ↓
-Lecture title + description
-      ↓
-Gemini
-      ↓
-Generated MCQs
-      ↓
-Quiz stored in MongoDB
+- Create, edit, publish, and manage courses, including draft status.
+- Manage course categories, tags, instructions, learning outcomes, sections, and video lectures.
+- Upload course media through Cloudinary and manage instructor-specific courses.
+
+### Payments, Media & Email
+
+- Razorpay order creation and backend HMAC-SHA256 payment signature verification before enrollment.
+- MongoDB enrollment and course-progress record creation after verified payment.
+- Cloudinary media storage for course thumbnails and lecture uploads.
+- Brevo transactional email integration for OTPs, password resets, enrollment/payment confirmations, and contact messages.
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    U[Students / Instructors / Visitors] --> FE[React + Redux + Tailwind CSS]
+    FE <-->|REST APIs| BE[Node.js + Express]
+    BE <--> DB[(MongoDB / Mongoose)]
+    BE <--> AI[Google Gemini API]
+    BE <--> PAY[Razorpay]
+    BE <--> CDN[Cloudinary]
+    BE <--> MAIL[Brevo]
 ```
 
-The generated quiz contains:
-
-* Questions
-* Four answer options
-* Correct answer
-* Explanation
-
-Previously generated quizzes can also be reused instead of unnecessarily generating another quiz.
-
----
-
-## 📝 Quiz From Text
-
-Users can provide arbitrary notes or text and generate an MCQ quiz from that content.
-
-```text
-Notes / Study Material
-          ↓
-       Gemini AI
-          ↓
-   Generated Questions
-          ↓
-      Take Quiz
-```
-
-This provides a flexible study tool independent of a specific course lecture.
-
----
-
-## 👨‍💻 AI Tutor
-
-Students can ask questions and receive AI-generated explanations based on their learning level.
-
-Supported learning levels include:
-
-* Beginner
-* Intermediate
-* Advanced
-
-The AI response is adjusted according to the selected level to make explanations more appropriate for the learner.
-
----
-
-## 🗺️ AI Learning Path Generator
-
-Students can provide:
-
-* Their learning goal
-* Skills they already know
-
-The system then generates a structured learning roadmap containing ordered learning steps and estimated time requirements.
-
----
-
-## 📊 Personalized Learning Recommendations
-
-StudyNotion can analyze:
-
-* Course progress
-* Completed lectures
-* Quiz scores
-* Recent learning activity
-
-and use this information to generate personalized learning recommendations with priority levels.
-
-```text
-Course Progress ───────┐
-                       │
-Quiz Performance ──────┼──→ Gemini AI ──→ Recommendations
-                       │
-Learning Activity ─────┘
-```
-
-This makes the platform more than a traditional course-management application by introducing an adaptive learning component.
-
----
-
-# 🧪 Quiz & Assessment System
-
-The platform includes a complete quiz workflow:
-
-1. Generate or retrieve a quiz
-2. Display questions and options
-3. Submit answers
-4. Calculate score
-5. Store quiz attempt
-6. Display performance
-7. Use performance data for learning recommendations
-
-Quiz attempts are persisted using a dedicated `QuizAttempt` model.
-
----
-
-# 📈 Learning Progress Tracking
-
-For enrolled courses, StudyNotion tracks completed lectures.
-
-The backend calculates:
-
-* Completed lectures
-* Total lectures
-* Course duration
-* Course progress
-
-Course progress is stored separately and connected to both the student and course.
-
----
-
-# ⭐ Ratings & Reviews
-
-Students can provide ratings and reviews for courses.
-
-The course system supports relationships between courses and their rating/review records, allowing course information to be displayed together with learner feedback.
-
----
-
-# ☁️ Media Management
-
-Course thumbnails and uploaded media are handled using **Cloudinary**.
-
-The backend configures Cloudinary using environment variables and stores secure Cloudinary URLs for uploaded assets.
-
----
-
-# 📧 Email Services
-
-StudyNotion uses **Brevo's transactional email API** for application emails.
-
-Email functionality includes:
-
-* Email verification
-* Password reset
-* Course enrollment confirmation
-* Payment success notifications
-* Contact form communication
-
-The backend keeps email templates separated into the `mailTemplates` directory.
-
----
-
-# 🏗️ System Architecture
-
-```text
-                    ┌──────────────────────┐
-                    │       Student        │
-                    │      Instructor      │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │   React Frontend     │
-                    │                      │
-                    │ React + Redux        │
-                    │ React Router         │
-                    │ Tailwind CSS         │
-                    │ Axios                │
-                    └──────────┬───────────┘
-                               │
-                         REST API / HTTP
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │  Node.js + Express   │
-                    │                      │
-                    │ Controllers          │
-                    │ Routes               │
-                    │ Middleware           │
-                    │ Authentication       │
-                    └──────┬───────┬───────┘
-                           │       │
-                ┌──────────┘       └───────────┐
-                ▼                              ▼
-       ┌────────────────┐             ┌────────────────┐
-       │    MongoDB     │             │ External APIs  │
-       │                │             │                │
-       │ Users          │             │ Razorpay       │
-       │ Courses        │             │ Cloudinary     │
-       │ Progress       │             │ Brevo          │
-       │ Quizzes        │             │ Gemini         │
-       │ Reviews        │             └────────────────┘
-       └────────────────┘
-```
-
-The backend is organized into configuration, controllers, middleware, models, routes, utilities, and mail templates, while the frontend separates pages, components, Redux slices, services, hooks, and utilities.
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-| Technology      | Purpose                     |
-| --------------- | ---------------------------- |
-| React 19        | User interface              |
-| Vite            | Development & build tooling |
-| React Router    | Client-side routing         |
-| Redux Toolkit   | Global state management     |
-| Axios           | API communication           |
-| Tailwind CSS    | Styling                     |
-| React Hook Form | Form handling               |
-| React Dropzone  | File uploads                |
-| Chart.js        | Data visualization          |
-| Swiper          | Sliders/carousels           |
-| React Player    | Video playback              |
-| React Markdown  | Markdown rendering          |
-| React Hot Toast | Notifications               |
-| React Icons     | UI icons                    |
-
-The frontend package configuration confirms React, Vite, Redux Toolkit, Axios, Tailwind CSS, Chart.js, React Hook Form, React Dropzone, Swiper, React Player, and other supporting libraries.
-
----
-
-## Backend
-
-| Technology         | Purpose                      |
-| ------------------ | ----------------------------- |
-| Node.js            | Runtime                      |
-| Express.js         | REST API                     |
-| MongoDB            | Database                     |
-| Mongoose           | ODM                          |
-| JWT                | Authentication               |
-| bcrypt             | Password hashing             |
-| Razorpay           | Payments                     |
-| Cloudinary         | Media storage                |
-| Brevo              | Transactional emails         |
-| Nodemailer         | Email utilities              |
-| express-fileupload | File uploads                 |
-| OTP Generator      | OTP creation                 |
-| Node Schedule      | Scheduled backend tasks      |
-| Gemini API         | AI-powered learning features |
-
-The backend dependency configuration includes Express, Mongoose/MongoDB, JWT, bcrypt, Razorpay, Cloudinary, Brevo, file upload utilities, OTP generation, and scheduling support.
-
----
-
-# 📁 Project Structure
+The application follows a modular client-server architecture. The frontend handles user experience and state, while the backend manages business logic, authentication, payment verification, database access, media uploads, email, and AI requests.
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite, Redux Toolkit, React Router, Tailwind CSS, Axios |
+| UI & utilities | React Hook Form, React Dropzone, Chart.js, Swiper, React Player, React Markdown, React Hot Toast, React Icons |
+| Backend | Node.js, Express.js, REST APIs |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt, OTP, role-based middleware |
+| Artificial Intelligence | Google Gemini API, prompt engineering, structured JSON generation |
+| Media storage | Cloudinary, express-fileupload |
+| Payments | Razorpay |
+| Email | Brevo, transactional email templates |
+| Development | Git, GitHub, Nodemon, npm |
+
+## 📁 Project Structure
 
 ```text
 StudyNotion-Ed-Tech-Platform/
-│
 ├── backend/
-│   │
-│   ├── config/
-│   │   ├── cloudinary.js
-│   │   ├── database.js
-│   │   └── razorpay.js
-│   │
+│   ├── config/                   # MongoDB, Cloudinary, Razorpay
 │   ├── controllers/
 │   │   ├── Auth.js
-│   │   ├── Category.js
-│   │   ├── ContactUs.js
 │   │   ├── Course.js
 │   │   ├── Payments.js
+│   │   ├── Quiz.js               # AI tools, quizzes, recommendations
 │   │   ├── Profile.js
-│   │   ├── Quiz.js
-│   │   ├── RatingAndReview.js
-│   │   ├── ResetPassword.js
-│   │   ├── Section.js
-│   │   ├── SubSection.js
 │   │   └── courseProgress.js
-│   │
 │   ├── mailTemplates/
-│   │   ├── contactFormRes.js
-│   │   ├── courseEnrollmentEmail.js
-│   │   ├── emailVerificationTemplate.js
-│   │   ├── passwordUpdate.js
-│   │   └── paymentSuccessEmail.js
-│   │
-│   ├── middlewares/
-│   │   └── auth.js
-│   │
+│   ├── middlewares/auth.js
 │   ├── models/
-│   │   ├── Category.js
+│   │   ├── User.js
 │   │   ├── Course.js
 │   │   ├── CourseProgress.js
-│   │   ├── OTP.js
-│   │   ├── Profile.js
 │   │   ├── Quiz.js
-│   │   ├── QuizAttempt.js
-│   │   ├── RatingAndReview.js
-│   │   ├── Section.js
-│   │   ├── SubSection.js
-│   │   └── User.js
-│   │
-│   ├── routes/
-│   │   ├── Contact.js
-│   │   ├── Course.js
-│   │   ├── Payments.js
-│   │   ├── Profile.js
-│   │   ├── Quiz.js
-│   │   └── User.js
-│   │
-│   ├── utils/
-│   │   ├── geminiClient.js
-│   │   ├── imageUploader.js
-│   │   ├── mailSender.js
-│   │   └── setToDuration.js
-│   │
+│   │   └── QuizAttempt.js
+│   ├── routes/Quiz.js            # AI and quiz REST endpoints
+│   ├── utils/geminiClient.js     # Shared Gemini integration
 │   ├── index.js
 │   └── package.json
-│
-├── frontend/
-│   └── my-app/
-│       │
-│       ├── public/
-│       │
-│       ├── src/
-│       │   ├── assets/
-│       │   ├── components/
-│       │   │   ├── common/
-│       │   │   ├── core/
-│       │   │   └── ContactPage/
-│       │   │
-│       │   ├── data/
-│       │   ├── hooks/
-│       │   ├── pages/
-│       │   ├── reducer/
-│       │   ├── services/
-│       │   ├── slices/
-│       │   ├── utils/
-│       │   ├── App.jsx
-│       │   └── main.jsx
-│       │
-│       ├── package.json
-│       ├── tailwind.config.js
-│       └── vite.config.mjs
-│
-└── .gitignore
+└── frontend/my-app/
+    ├── public/
+    ├── src/
+    │   ├── assets/
+    │   ├── components/
+    │   ├── data/
+    │   ├── hooks/
+    │   ├── pages/
+    │   ├── reducer/
+    │   ├── services/
+    │   ├── slices/
+    │   ├── utils/
+    │   ├── App.jsx
+    │   └── main.jsx
+    └── package.json
 ```
 
-The repository currently follows this frontend/backend separation and the backend contains dedicated controllers, models, routes, middleware, configuration, utilities, and email templates.
+*Selected files shown; additional LMS controllers, models, routes and utilities are included in the repository.*
 
----
+## 🔌 AI & Quiz REST APIs
 
-# 🔌 API Architecture
+The following endpoints are implemented in [`backend/routes/Quiz.js`](backend/routes/Quiz.js) and [`backend/controllers/Quiz.js`](backend/controllers/Quiz.js).
 
-The Express server exposes modular API namespaces:
+| Method | Endpoint | Request parameters | Access |
+| --- | --- | --- | --- |
+| POST | `/api/v1/quiz/explain` | `question`, `level` (optional) | Public |
+| POST | `/api/v1/quiz/generate-from-text` | `notes`, `numQuestions` (optional) | Public |
+| POST | `/api/v1/quiz/generate-learning-path` | `goal`, `knownSkills` (optional) | Public |
+| POST | `/api/v1/quiz/generate` | `subSectionId`, `courseId`, `numQuestions`, `regenerate` (last two optional) | Student |
+| POST | `/api/v1/quiz/submit` | `quizId`, `subSectionId`, `courseId`, `answers` | Student |
+| GET | `/api/v1/quiz/recommendations` | `courseId` (optional query parameter) | Student |
 
-```text
-/api/v1/auth
-/api/v1/profile
-/api/v1/course
-/api/v1/payment
-/api/v1/reach
-/api/v1/quiz
+For example, a public AI tutor request:
+
+```json
+{
+  "question": "What is a REST API?",
+  "level": "Beginner"
+}
 ```
 
-This keeps authentication, profile management, courses, payments, contact functionality, and AI/quiz functionality separated into independent route modules.
+A successful response contains `success`, `message`, and `data.answer`. Student endpoints use the existing `auth` and `isStudent` middleware.
 
----
+Other API namespaces: `/api/v1/auth`, `/api/v1/profile`, `/api/v1/course`, `/api/v1/payment`, `/api/v1/reach`.
 
-# 🔄 Core User Flow
+## 🔄 Core User Flows
 
-## Student Flow
+**Student:** Register → Verify OTP → Login → Browse & Purchase Course → Verify Payment → Watch Lectures → Track Progress → Take AI Quiz → Review Performance → Get Recommendations.
 
-```text
-Sign Up
-  ↓
-OTP Verification
-  ↓
-Login
-  ↓
-Browse Courses
-  ↓
-View Course
-  ↓
-Purchase Course
-  ↓
-Razorpay Payment
-  ↓
-Payment Verification
-  ↓
-Course Enrollment
-  ↓
-Watch Lectures
-  ↓
-Track Progress
-  ↓
-Take AI-Generated Quizzes
-  ↓
-Receive Learning Recommendations
-```
+**Instructor:** Login → Create Course → Upload Media → Add Sections and Lectures → Publish → Manage Courses.
 
-## Instructor Flow
+**Public AI Tools:** Open AI Tools → Select Tutor, Quiz Generator, or Learning Path → Enter Input → Get AI-generated output.
 
-```text
-Login
-  ↓
-Instructor Dashboard
-  ↓
-Create Course
-  ↓
-Upload Thumbnail
-  ↓
-Add Sections
-  ↓
-Add Subsections / Lectures
-  ↓
-Publish Course
-  ↓
-Manage Course
-  ↓
-Monitor Learner Activity
-```
+## ⚙️ Getting Started
 
----
+### Prerequisites
 
-# ⚙️ Getting Started
+- Node.js and npm
+- MongoDB connection
+- Gemini, Cloudinary, Razorpay, and Brevo credentials for their respective integrations
 
-## 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ayushsingh47744/StudyNotion-Ed-Tech-Platform.git
-
 cd StudyNotion-Ed-Tech-Platform
 ```
 
----
-
-## 2. Backend Setup
+### 2. Set up the backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory.
+Create `backend/.env` with your own values:
 
-```env
+```dotenv
 PORT=4000
-
 MONGODB_URL=your_mongodb_connection_string
-
 JWT_SECRET=your_jwt_secret
-
 CLOUD_NAME=your_cloudinary_cloud_name
 API_KEY=your_cloudinary_api_key
 API_SECRET=your_cloudinary_api_secret
 FOLDER_NAME=your_cloudinary_folder
-
 RAZORPAY_KEY=your_razorpay_key
 RAZORPAY_SECRET=your_razorpay_secret
-
 BREVO_API_KEY=your_brevo_api_key
-
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.6-flash
+# Optional: GEMINI_MODEL=your_supported_gemini_model
 ```
-
-The variable names above are based on the repository's actual configuration files. MongoDB uses `MONGODB_URL`, Cloudinary uses `CLOUD_NAME`, `API_KEY`, and `API_SECRET`, Razorpay uses `RAZORPAY_KEY` and `RAZORPAY_SECRET`, and the Gemini client uses `GEMINI_API_KEY` and optionally `GEMINI_MODEL`.
-
-Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The API runs on:
+The backend runs on `http://localhost:4000` with the example port above.
 
-```text
-http://localhost:4000
-```
+### 3. Set up the frontend
 
----
-
-# 💻 Frontend Setup
-
-Open a new terminal:
+Open a new terminal from the repository root:
 
 ```bash
 cd frontend/my-app
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-The frontend is built using Vite and the repository also provides scripts for running the frontend and backend together.
+Open the local URL shown by Vite. Ensure the frontend's API configuration points to your running backend.
 
----
+### Development Scripts
 
-# 🔒 Environment Variables
+| Directory | Command | Purpose |
+| --- | --- | --- |
+| `backend` | `npm start` | Run Node.js server |
+| `backend` | `npm run dev` | Run development server with Nodemon |
+| `frontend/my-app` | `npm run dev` | Start Vite development server |
+| `frontend/my-app` | `npm run build` | Create production build |
+| `frontend/my-app` | `npm run preview` | Preview production build |
+| `frontend/my-app` | `npm start` | Run frontend and backend together using concurrently |
 
-Never commit sensitive credentials.
+## 🔒 Security & Reliability
 
-Add the following to `.gitignore`:
+- Passwords are hashed with bcrypt; authentication uses JWT and role-based middleware.
+- Payment signatures are verified on the backend prior to enrollment.
+- External service credentials should be managed through environment variables; never commit `.env` files or API keys.
+- Cached lecture quizzes reduce repeated AI requests. Backend controllers handle missing required inputs and AI service errors.
+- AI responses may contain inaccuracies and should be treated as learning assistance, not guaranteed ground truth.
+- Public AI endpoints would benefit from rate limiting and abuse prevention before unrestricted production use.
 
-```text
-.env
-node_modules/
-dist/
-```
+## 🎯 What I Learned
 
-Required third-party credentials include:
+- Building a modular MERN application with REST APIs and role-based authentication.
+- Modeling related data in MongoDB and maintaining student progress and quiz attempts.
+- Integrating payment verification, cloud media uploads, and transactional email.
+- Integrating generative AI using backend prompts, structured outputs, quiz caching, and activity-aware recommendations.
+- Managing frontend state with Redux Toolkit and connecting frontend features to backend services.
 
-* MongoDB
-* Cloudinary
-* Razorpay
-* Brevo
-* Gemini
+## 🚀 Future Improvements
 
----
+- AI response validation, stronger API rate limiting, and improved production monitoring.
+- Automated tests and comprehensive API documentation.
+- Live classes, discussion forums, certificates, notifications, and enhanced instructor analytics.
+- Improved course search and advanced learning recommendations.
 
-# 🧩 Development Scripts
+## 👨‍💻 Author
 
-## Backend
+**Ayush Singh** — [GitHub Profile](https://github.com/ayushsingh47744)
 
-```bash
-npm start
-```
-
-Runs the production Node.js server.
-
-```bash
-npm run dev
-```
-
-Runs the backend with Nodemon.
-
-## Frontend
-
-```bash
-npm run dev
-```
-
-Starts the Vite development server.
-
-```bash
-npm run build
-```
-
-Creates a production build.
-
-```bash
-npm run preview
-```
-
-Previews the production build.
-
-```bash
-npm start
-```
-
-Runs the frontend and backend together using `concurrently`.
-
----
-
-# 🧠 What Makes This Project Interesting?
-
-StudyNotion goes beyond a standard MERN CRUD application.
-
-### 1. Full-stack architecture
-
-The application contains a dedicated frontend, backend API, database layer, authentication layer, external service integrations, and modular business logic.
-
-### 2. Secure authentication
-
-The project implements password hashing, JWT authentication, cookies, OTP verification, and password-reset tokens.
-
-### 3. Real payment workflow
-
-Course enrollment is connected to Razorpay payment creation and server-side signature verification rather than simply changing an enrollment flag on the frontend.
-
-### 4. Media handling
-
-Course thumbnails are uploaded to Cloudinary instead of being stored directly on the application server.
-
-### 5. AI integration
-
-Gemini is integrated into multiple parts of the learning experience:
-
-* Quiz generation
-* AI tutoring
-* Quiz generation from notes
-* Learning path generation
-* Personalized recommendations
-
-This creates an adaptive learning layer on top of the core LMS.
-
----
-
-# 📸 Screenshots
-
-> Add screenshots/GIFs here to make the repository more attractive to recruiters.
-
-### 🏠 Homepage
-
-```text
-![Homepage](./screenshots/home.png)
-```
-
-### 📚 Course Catalog
-
-```text
-![Course Catalog](./screenshots/catalog.png)
-```
-
-### 🎓 Course Details
-
-```text
-![Course Details](./screenshots/course-details.png)
-```
-
-### 📊 Dashboard
-
-```text
-![Dashboard](./screenshots/dashboard.png)
-```
-
-### 🤖 AI Learning Tools
-
-```text
-![AI Tools](./screenshots/ai-tools.png)
-```
-
-### 🧠 AI Quiz
-
-```text
-![AI Quiz](./screenshots/ai-quiz.png)
-```
-
----
-
-# 🚀 Future Improvements
-
-Potential improvements for future versions include:
-
-* Real-time notifications
-* Live classes
-* Discussion forums
-* Instructor analytics dashboard
-* Course search and advanced filtering
-* Certificate generation
-* More granular authorization policies
-* Rate limiting for authentication and AI endpoints
-* Automated testing and API documentation
-* Improved production monitoring
-* More advanced AI-based course recommendations
-
----
-
-# 🛡️ Security Considerations
-
-The application already uses several security-oriented mechanisms including:
-
-* Password hashing with bcrypt
-* JWT authentication
-* HTTP-only cookies
-* Environment variables for secrets
-* Server-side payment signature verification
-* Authentication middleware
-* Expiring password-reset tokens
-
-For production hardening, additional protections such as rate limiting, stronger request validation, security headers, and stricter input sanitization can be added.
-
----
-
-# 📚 Learning Outcomes
-
-Building StudyNotion provides practical experience with:
-
-* MERN stack development
-* REST API design
-* MongoDB data modeling
-* Mongoose relationships
-* JWT authentication
-* Password hashing
-* OTP verification
-* Role-based authorization
-* File uploads
-* Cloudinary integration
-* Payment gateway integration
-* Transactional emails
-* Redux state management
-* Protected routes
-* Course progress tracking
-* Quiz systems
-* AI API integration
-* Prompt engineering
-* AI-generated structured JSON
-* Personalized learning systems
-* Full-stack deployment
-
----
-
-# 👨‍💻 Project Highlights
-
-```text
-✔ MERN Full-Stack Application
-✔ Modular REST API
-✔ JWT Authentication
-✔ OTP Verification
-✔ Password Reset
-✔ Course Management
-✔ Instructor & Student Workflows
-✔ Cloudinary Media Uploads
-✔ Razorpay Payments
-✔ Course Progress Tracking
-✔ Ratings & Reviews
-✔ AI Quiz Generation
-✔ AI Tutor
-✔ Quiz From Notes
-✔ AI Learning Path Generation
-✔ Personalized Learning Recommendations
-✔ Transactional Email System
-✔ Responsive React UI
-✔ Redux Toolkit State Management
-```
-
----
-
-# 📄 License
-
-This project is intended for educational and portfolio purposes.
-
----
-
-# ⭐ Support
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
-
----
-
-<p align="center">
-  Built with ❤️ using the MERN Stack and AI
-</p>
+This project is intended for educational and portfolio purposes. If you find it useful, consider starring the repository. ⭐
